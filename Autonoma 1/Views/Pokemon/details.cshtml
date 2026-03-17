@@ -1,0 +1,29 @@
+﻿@model Autonoma_1.Models.Pokemon
+
+<div class="container text-center mt-5">
+    <h1 class="text-capitalize">@Model.Name</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <img
+                src="@Model.Image"
+                alt="@Model.Name"
+                class="img-fluid"
+                style="max-width: 300px;"
+            />
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h3>Número: #@Model.Id</h3>
+            
+            <p>Este es un espécimen capturado desde la PokéAPI para el proyecto Autonoma_1.</p>
+            
+            <a
+                asp-controller="Pokemon"
+                asp-action="Index"
+                class="btn btn-primary mt-3"	
+            >
+                Volver a la lista
+            </a>
+        </div>
+    </div>
+</div>

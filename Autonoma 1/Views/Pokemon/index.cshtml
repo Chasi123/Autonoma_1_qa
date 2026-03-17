@@ -1,0 +1,26 @@
+﻿@model List<Autonoma_1.Models.Pokemon>
+
+<div class="container-fluid text-center mt-4">
+    <h1 class="mb-4">PokéDex Autonoma_1</h1>
+    
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+        @foreach (var pokemon in Model)
+        {
+            <div class="card shadow-sm" style="width: 18rem; border-radius: 15px;">
+                <img src="@pokemon.Image" class="card-img-top p-3" alt="@pokemon.Name" style="background-color: #f8f9fa; border-radius: 15px 15px 0 0;">
+                
+                <div class="card-body">
+                    <h5 class="card-title text-capitalize">@pokemon.Name</h5>
+                    
+                    <p class="card-text text-muted">Pokémon oficial de la región</p>
+                    <p class="h4"># @pokemon.Id</p>
+                    
+                    <a asp-controller="Pokemon"
+                       asp-action="Details"
+                       asp-route-id="@pokemon.Id"
+                       class="btn btn-danger w-100">VER DETALLES</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
